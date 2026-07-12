@@ -1,0 +1,332 @@
+/* ==========================================================================
+   GLOBAL STYLES & RESET
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333333;
+    background-color: #fafafa;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding-top: 76px; /* Preventing overlap from fixed navbar */
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* Custom Spacing Constants */
+.section-padding {
+    padding: 100px 0;
+}
+
+/* Global Button Customization */
+.btn {
+    border-radius: 50px;
+    padding: 10px 26px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-primary {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* ==========================================================================
+   1. NAVBAR STYLES
+   ========================================================================== */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    padding: 15px 0;
+}
+.navbar.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 10px 0;
+}
+.navbar-brand {
+    font-weight: 700;
+    font-size: 22px;
+    color: #2563EB;
+}
+.navbar-brand span {
+    color: #333333;
+    font-weight: 400;
+}
+.nav-link {
+    color: #4b5563 !important;
+    font-weight: 500;
+    margin: 0 5px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+.nav-link:hover, .nav-link.active {
+    color: #2563EB !important;
+}
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 50%), #ffffff;
+}
+.hero-img-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: all 0.5s ease;
+}
+.hero-img-wrapper:hover img {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+/* ==========================================================================
+   3. TENTANG KAMI
+   ========================================================================== */
+.long-text-p {
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   4. LAYANAN SECTION
+   ========================================================================== */
+.service-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+}
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(37, 99, 235, 0.1);
+    color: #2563EB;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* ==========================================================================
+   5. MENGAPA MEMILIH KAMI (KEUNGGULAN)
+   ========================================================================== */
+.benefit-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+.benefit-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+}
+.benefit-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   6. DAFTAR HARGA
+   ========================================================================== */
+.price-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    position: relative;
+    transition: all 0.3s ease;
+}
+.price-card.featured {
+    border: 2px solid #2563EB !important;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+}
+.price-card:hover {
+    transform: translateY(-5px);
+}
+.price-amount {
+    font-size: 32px;
+}
+
+/* ==========================================================================
+   7. CARA KERJA (TIMELINE NODE SYSTEM)
+   ========================================================================== */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: rgba(37, 99, 235, 0.2);
+    top: 20px;
+    bottom: 20px;
+    left: 50%;
+    margin-left: -1px;
+}
+@media (max-width: 767.98px) {
+    .timeline::after {
+        left: 20px;
+    }
+}
+.timeline-nodes {
+    position: relative;
+    margin-bottom: 40px;
+}
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 6px #ffffff;
+}
+@media (max-width: 767.98px) {
+    .timeline-image {
+        text-align: left !important;
+        padding-left: 0 !important;
+    }
+    .timeline-content {
+        margin-left: 20px;
+    }
+}
+.timeline-content {
+    border-radius: 16px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   8. GALERI
+   ========================================================================== */
+.gallery-item {
+    height: 250px;
+    cursor: pointer;
+}
+.gallery-item img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(37, 99, 235, 0.4);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   9. FAQ ACCORDION CUSTOM
+   ========================================================================== */
+.accordion-button:not(.collapsed) {
+    background-color: rgba(37, 99, 235, 0.05);
+    color: #2563EB;
+    box-shadow: none;
+}
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   10. LOKASI & CONTACT MODIFIERS
+   ========================================================================== */
+.info-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* ==========================================================================
+   11. CALL TO ACTION DECORATIVE BACKGROUNDS
+   ========================================================================== */
+.cta-bg-decor {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+}
+
+/* ==========================================================================
+   12. FOOTER & COMPLEMENTS
+   ========================================================================== */
+.footer-links li a {
+    transition: all 0.3s ease;
+    display: inline-block;
+    padding: 3px 0;
+}
+.footer-links li a:hover {
+    color: #2563EB !important;
+    transform: translateX(3px);
+}
+.social-icon {
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+.social-icon:hover {
+    background-color: #2563EB !important;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP BUTTON SYSTEM
+   ========================================================================== */
+.floating-whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    font-size: 32px;
+    z-index: 999;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.floating-whatsapp-btn:hover {
+    color: #ffffff;
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+@media (max-width: 575.98px) {
+    .floating-whatsapp-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
